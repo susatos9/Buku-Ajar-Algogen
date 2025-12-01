@@ -1,0 +1,36 @@
+\chapter{Crossover untuk Integer Chromosome}
+Berbeda dengan \textit{binary chromosome} yang menggunakan bit 0 dan 1, representasi integer lebih sesuai untuk permasalahan yang melibatkan parameter diskrit atau nilai numerik yang memiliki makna kuantitatif, seperti penjadwalan, pengurutan, atau optimasi kombinatorial.
+
+\section{Single-Point Crossover}
+\textit{Single-Point Crossover} merupakan bentuk paling sederhana dari \textit{crossover}. Satu posisi \textit{crossover} dipilih secara acak, kemudian bagian dari dua \textit{parent} setelah posisi tersebut ditukarkan untuk membentuk dua \textit{offspring} baru. String yang dihasilkan dari proses ini memiliki karakteristik \textit{positional bias}. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{images/single-point crossover integer.png}
+    \caption{\textit{Single-point Crossover}}
+    \label{fig:Single-point Integer}
+\end{figure}
+
+\section{Multi-point Crossover}
+\textit{Multi-point crossover} memiliki mekanisme seperti \textit{single-point crossover}, yang berbeda adalah jumlah posisi yang dipilih secara acak. Pada \textit{Multi-point crossover}, sejumlah $N$ posisi dipilih secara acak sepanjang panjang kromosom. Posisi-posisi tersebut ditukarkan untuk membentuk dua \textit{offspring} baru. 
+
+Tujuan dari \textit{multi-point crossover} antara lain meningkatkan keragaman genetik dalam populasi, mengurangi \textit{positional bias}, dan meningkatkan peluang \textit{recombination} dari berbagai \textit{schema} atau blok solusi yang berbeda. Namun, penggunaan terlalu banyak titik potong dapat menjadi terlalu disruptif, karena dapat merusak kombinasi gen yang sudah baik (\textit{coadapted alleles}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{images/multi-point crossover integer.png}
+    \caption{\textit{Multi-point Crossover}}
+    \label{fig:Multi-point Integer}
+\end{figure}
+
+\section{Uniform Crossover}
+Pada \textit{uniform crossover}, setiap gen (bit) dipilih secara acak dari salah satu gen yang bersesuaian pada kromosom \textit{parent}. Proses pemilihan ini dilakukan secara independen untuk setiap posisi gen. Metode ini dapat dianalogikan dengan melempar koin (\textit{tossing a coin}). Jika hasilnya “\textit{head}”, gen diambil dari \textit{parent} 1; jika hasilnya “\textit{tail}”, gen diambil dari \textit{parent} 2.
+
+Metode ini memberikan peluang yang sama bagi setiap gen untuk diwarisi dari salah satu \textit{parent}, sehingga meningkatkan keragaman genetik (\textit{genetic diversity}) dan menghilangkan \textit{positional bias} yang biasanya muncul pada \textit{single-point crossover} atau \textit{multi-point crossover}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{images/uniform crossover integer.png}
+    \caption{\textit{Uniform Crossover}}
+    \label{fig:Uniform Integer}
+\end{figure}

@@ -1,0 +1,48 @@
+\chapter{Perbaikan Generasi pada Algoritma Genetika}
+Perbaikan generasi (\textit{survivor selection}) pada algoritma genetika merupakan tahap penting yang menentukan kualitas populasi dari satu generasi ke generasi berikutnya. Setelah individu baru (\textit{offspring}) dihasilkan melalui operasi seleksi, \textit{crossover}, dan mutasi, diperlukan mekanisme yang dapat memilih individu mana yang layak dipertahankan untuk membentuk populasi baru. Tahap ini berfungsi menjaga ukuran populasi tetap konstan sekaligus memastikan bahwa individu yang memiliki kualitas lebih baik berdasarkan fitness maupun kriteria lain seperti usia memiliki peluang lebih besar untuk bertahan. Dengan demikian, perbaikan generasi berperan sebagai filter evolusioner yang menjaga stabilitas, keberagaman, dan arah pencarian solusi, sehingga menjadi salah satu komponen inti dalam keberhasilan algoritma genetika.
+Dua pendekatan utama dalam perbaikan generasi adalah \textit{generational update} dan \textit{steady-state update}.
+
+\section{Generational Update}
+\textit{Generational update} merupakan suatu skema perbaikan generasi dalam algoritma genetika yang menggantikan seluruh populasi lama dengan populasi baru pada setiap siklus evolusi. Dalam bentuk dasarnya, sejumlah $N$ \textit{offspring} dihasilkan dari populasi \textit{parent} berukuran $N$, dan seluruh \textit{offspring} tersebut langsung membentuk populasi pada generasi berikutnya. Dengan demikian, individu dalam suatu generasi hanya dapat melakukan reproduksi dengan individu lain yang berada pada generasi yang sama. 
+
+\section{Steady-State Update}
+\textit{Steady-State update} merupakan suatu skema perbaikan generasi dalam algoritma genetika yang memperbarui populasi secara bertahap, tidak sekaligus seperti pada \textit{generational update}. Pada pendekatan ini, setiap \textit{offspring} yang dihasilkan melalui proses reproduksi segera dimasukkan ke dalam populasi, sehingga perubahan komposisi populasi terjadi secara kontinu sepanjang siklus evolusi. \\
+
+Karena penambahan individu baru mengharuskan populasi tetap berada pada ukuran yang konstan, setiap proses penyisipan \textit{offspring} disertai dengan penghapusan satu individu lama. Pemilihan individu yang akan digantikan dapat dilakukan dengan beberapa mekanisme, antara lain:
+\begin{itemize}
+    \item Menggantikan individu dengan fitness terburuk.
+    \item Menggantikan individu tertua.
+    \item Menggantikan individu yang paling mirip dengan \textit{offspring} baru guna mempertahankan keragaman populasi.
+    \item \textit{Tournament replacement}, yaitu mekanisme yang bekerja dengan cara serupa seperti \textit{tournament selection}, namun dengan tujuan kebalikannya untuk lebih sering memilih individu berkualitas rendah sebagai kandidat penggantian.
+\end{itemize}
+
+Pendekatan \textit{steady-tate update} menghasilkan perubahan populasi yang lebih halus dan kontinu karena perubahan populasi tidak terjadi secara drastis pada batas generasi, melainkan berlangsung perlahan dari satu reproduksi ke reproduksi berikutnya. Dengan demikian, skema ini sering digunakan ketika diperlukan adaptasi bertahap dan pemeliharaan keragaman populasi selama proses pencarian solusi.
+
+\section{Age-Based Replacement}
+\textit{Age-based replacement} merupakan suatu strategi penggantian individu dalam algoritma genetika di mana usia menjadi dasar pemilihan individu yang akan dikeluarkan dari populasi. Setiap individu dirancang untuk memiliki masa hidup yang sama panjangnya, sehingga ia akan digantikan setelah melewati sejumlah iterasi tertentu dalam \textit{Evolutionary Algorithm} (EA). \\
+
+Karena proses penggantian tidak mempertimbangkan fitness, fitness  rata-rata ataupun \textit{best} fitness pada suatu generasi dapat saja lebih rendah dibandingkan generasi sebelumnya. Kondisi ini tidak menjadi masalah selama tidak terjadi terlalu sering, dan bahkan dapat membantu ketika populasi terjebak di sekitar \textit{local optimum}. Perbaikan fitness secara keseluruhan tetap bergantung pada adanya \textit{selection pressure} yang memadai saat memilih \textit{parent}, serta penggunaan \textit{variation operators} yang tidak terlalu destruktif. \\
+
+Strategi ini digunakan dalam \textit{simple genetic algorithm}, di mana banyaknya \textit{offspring} sama dengan banyaknya \textit{parent} $(\mu = \lambda)$, sehingga setiap individu hanya bertahan selama satu generasi sebelum sepenuhnya digantikan oleh \textit{offspring}. Variasi dari strategi ini dapat diterapkan pada \textit{steady-state update} dengan skenario di mana individu tertua dihapus ketika individu baru dimasukkan seperti mekanisme \textit{first-in-first-out} (FIFO).
+
+\section{Fitness-Based Replacement}
+\textit{Fitness-based replacement} merupakan suatu strategi penggantian individu dalam algoritma genetika yang mempertimbangkan nilai fitness individu. Berbagai strategi dikembangkan, antara lain:
+
+\begin{enumerate}
+    \item Replace Worst (GENITOR) \\
+    \textit{Replace worst} memilih individu dengan fitness terburuk untuk digantikan. Strategi ini mempercepat peningkatan fitness rata-rata, tetapi berisiko menyebabkan premature convergence karena populasi cenderung dengan cepat berfokus pada anggota paling fit yang ada saat ini. \\
+    
+    \item Elitism \\
+    Elitism memastikan individu terbaik tetap dipertahankan di populasi. Jika individu terbaik masuk ke kelompok yang akan diganti, maka individu tersebut dipertahankan dan membuang salah satu \textit{offspring}. \\
+    
+    \item Round-Robin Tournament \\ 
+    \textit{Round-robin tournament} mengadakan turnamen berpasangan di mana setiap individu dievaluasi terhadap $q$ individu lain yang dipilih secara acak dari populasi gabungan \textit{parent} dan \textit{offspring}. Individu dengan jumlah kemenangan terbanyak dipilih sebagai \textit{survivor}. Strategi ini bersifat stokastik dan memungkinkan individu yang kurang fit tetap bertahan apabila mendapat lawan yang lebih lemah. \\
+    
+    \item $(\mu + \lambda)$ Selection \\
+    Pada skema $(\mu + \lambda)$ \textit{selection}, populasi parent berukuran $\mu$ menghasilkan $\lambda$ \textit{offspring}. Seluruh parent dan \textit{offspring} digabungkan, kemudian di-ranking berdasarkan nilai fitness. Dari gabungan tersebut, $\mu$ individu dengan fitness terbaik dipilih untuk membentuk generasi berikutnya. Karena individu lama masih dapat bertahan jika kualitasnya tinggi, pendekatan ini memberikan \textit{selection pressure} yang kuat, terutama saat $\lambda$ jauh lebih besar dari $\mu$. \\
+    
+    \item $(\mu , \lambda)$ Selection \\
+    Pada skema $(\mu , \lambda)$ \textit{selection}, populasi \textit{parent} berukuran $\mu$ menghasilkan $\lambda$ \textit{offspring} dengan ketentuan $\lambda$ $\geq$ $\mu$. Setelah offspring di-\textit{ranking} berdasarkan nilai fitness, hanya $\mu$ individu terbaik yang dipilih untuk menjadi generasi berikutnya. Semua \textit{parent} langsung dibuang, sehingga tidak ada individu yang hidup lebih dari satu generasi. Dengan demikian, strategi ini menggabungkan aspek \textit{age} (\textit{parent} selalu diganti) dan fitness (\textit{offspring} tetap diseleksi berdasarkan kualitas).
+
+\end{enumerate}
+

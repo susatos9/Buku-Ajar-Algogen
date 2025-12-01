@@ -4,19 +4,48 @@
 \contentsline {figure}{\numberline {1.2}{\ignorespaces Fungsi dengan diskontinuitas, sudut tajam, atau lompatan diskrit tidak dapat dioptimalkan menggunakan metode berbasis gradien.}}{3}{figure.caption.5}%
 \contentsline {figure}{\numberline {1.3}{\ignorespaces Metode optimasi tradisional sering menunjukkan pertumbuhan eksponensial atau polinomial tinggi dalam waktu komputasi seiring dimensi masalah meningkat, membuat mereka tidak praktis untuk masalah skala besar.}}{3}{figure.caption.6}%
 \contentsline {figure}{\numberline {1.4}{\ignorespaces Perbandingan komprehensif menunjukkan bagaimana GA mengatasi keterbatasan fundamental metode optimasi tradisional.}}{4}{figure.caption.7}%
-\contentsline {figure}{\numberline {1.5}{\ignorespaces Ilustrasi siklus GA dan variasinya}}{5}{figure.caption.8}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {2.1}{\ignorespaces Genetic Algorithm Cycle}}{10}{figure.caption.10}%
-\addvspace {10\p@ }
+\contentsline {figure}{\numberline {2.1}{\ignorespaces Genetic Algorithm Cycle}}{7}{figure.caption.8}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {5.1}{\ignorespaces Proses seleksi dasar dalam Algoritma Genetika}}{27}{figure.caption.11}%
-\contentsline {figure}{\numberline {5.2}{\ignorespaces Proses seleksi roulette‑wheel dengan contoh pengundian}}{29}{figure.caption.13}%
-\contentsline {figure}{\numberline {5.3}{\ignorespaces Stochastic universal sampling dengan penunjuk berjarak sama}}{30}{figure.caption.14}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {6.1}{\ignorespaces Crossover Uniform untuk kromosom biner}}{36}{figure.caption.16}%
-\contentsline {figure}{\numberline {6.2}{\ignorespaces Crossover Aritmetika Sederhana untuk kromosom riil}}{39}{figure.caption.17}%
-\contentsline {figure}{\numberline {6.3}{\ignorespaces Crossover Aritmetika Seluruhnya untuk kromosom riil}}{39}{figure.caption.18}%
+\contentsline {figure}{\numberline {5.1}{\ignorespaces Menunjukkan proses dasar \textit {selection}}}{19}{figure.caption.12}%
+\contentsline {figure}{\numberline {5.2}{\ignorespaces \textit {Roulette-wheel selection}}}{21}{figure.caption.14}%
+\contentsline {figure}{\numberline {5.3}{\ignorespaces \textit {Stochastic Universal Sampling}}}{21}{figure.caption.15}%
+\contentsline {figure}{\numberline {5.4}{\ignorespaces Menunjukkan bagaimana situasi berubah setelah merubah fitness ke \textit {order number}}}{23}{figure.caption.17}%
+\contentsline {figure}{\numberline {5.5}{\ignorespaces \textit {Tournament selection}}}{24}{figure.caption.18}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {6.1}{\ignorespaces \textit {Single-point Crossover}}}{25}{figure.caption.19}%
+\contentsline {figure}{\numberline {6.2}{\ignorespaces \textit {Multi-point Crossover}}}{26}{figure.caption.20}%
+\contentsline {figure}{\numberline {6.3}{\ignorespaces \textit {Uniform Crossover}}}{26}{figure.caption.21}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {7.1}{\ignorespaces \textit {Single-point Crossover}}}{27}{figure.caption.22}%
+\contentsline {figure}{\numberline {7.2}{\ignorespaces \textit {Multi-point Crossover}}}{28}{figure.caption.23}%
+\contentsline {figure}{\numberline {7.3}{\ignorespaces \textit {Uniform Crossover}}}{28}{figure.caption.24}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {8.1}{\ignorespaces \textit {Single Arithmetic Crossover}}}{29}{figure.caption.25}%
+\contentsline {figure}{\numberline {8.2}{\ignorespaces \textit {Simple Arithmetic Crossover}}}{30}{figure.caption.26}%
+\contentsline {figure}{\numberline {8.3}{\ignorespaces \textit {Whole Arithmetic Crossover}}}{30}{figure.caption.27}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {9.1}{\ignorespaces \textit {Order Crossover}}}{32}{figure.caption.28}%
+\contentsline {figure}{\numberline {9.2}{\ignorespaces \textit {Partially Mapped Crossover}}}{33}{figure.caption.30}%
+\contentsline {figure}{\numberline {9.3}{\ignorespaces \textit {Cycle Crossover}}}{34}{figure.caption.31}%
+\contentsline {figure}{\numberline {9.4}{\ignorespaces \textit {Parent} untuk \textit {Edge Crossover}}}{35}{figure.caption.32}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {10.1}{\ignorespaces \textit {Pseudocode path relinking}}}{38}{figure.caption.35}%
+\contentsline {figure}{\numberline {10.2}{\ignorespaces Contoh \textit {path relinking}}}{38}{figure.caption.36}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {12.1}{\ignorespaces \textit {Bit Flip}}}{41}{figure.caption.37}%
+\contentsline {figure}{\numberline {12.2}{\ignorespaces \textit {Random resetting} dengan domain gen \{0, 1, 2, 3, 4, 5, 6, 7, 8, 9\}}}{42}{figure.caption.38}%
+\contentsline {figure}{\numberline {12.3}{\ignorespaces \textit {Creep mutation}}}{42}{figure.caption.39}%
+\contentsline {figure}{\numberline {12.4}{\ignorespaces \textit {Uniform mutation} dengan domain gen [0, 10]}}{43}{figure.caption.40}%
+\contentsline {figure}{\numberline {12.5}{\ignorespaces \textit {Swap mutation}}}{43}{figure.caption.41}%
+\contentsline {figure}{\numberline {12.6}{\ignorespaces \textit {Insert mutation}}}{44}{figure.caption.42}%
+\contentsline {figure}{\numberline {12.7}{\ignorespaces \textit {Scramble mutation}}}{44}{figure.caption.43}%
+\contentsline {figure}{\numberline {12.8}{\ignorespaces \textit {Inversion mutation}}}{44}{figure.caption.44}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }

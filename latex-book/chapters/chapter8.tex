@@ -1,0 +1,101 @@
+\chapter{Crossover untuk Real Chromosome}
+
+\textit{Crossover} pada \textit{real chromosome} merupakan proses rekombinasi genetik dalam algoritma genetika yang diterapkan pada kromosom yang direpresentasikan dalam bentuk bilangan real (\textit{floating-point representation}). Representasi ini umum digunakan untuk menyelesaikan permasalahan optimasi kontinu, di mana variabel keputusan memiliki nilai dalam rentang tertentu dan tidak terbatas pada bilangan bulat atau biner. \\
+
+Berbeda dengan \textit{crossover} pada \textit{binary} atau \textit{integer chromosome}, mekanisme \textit{crossover} untuk \textit{real chromosome} melibatkan operasi aritmetika terhadap nilai gen antar \textit{parent}.
+Metode tersebut memungkinkan penciptaan \textit{offspring} dengan nilai gen yang berada di antara atau sekitar nilai gen parent, sehingga menjaga kontinuitas dan stabilitas proses evolusi.
+
+\section{Single Arithmetic Crossover}
+\begin{enumerate}
+    \item Dua \textit{parent} direpresentasikan sebagai:
+    \[
+        \text{Parent 1}: \langle x_1, \dots, x_n \rangle,\qquad
+        \text{Parent 2}: \langle y_1, \dots, y_n \rangle
+    \]
+
+    \item Pilih secara acak satu gen $k$ yang akan dikenai operasi \textit{crossover}.
+
+    \item Hasilnya adalah dua \textit{offspring} yang dibentuk berdasarkan kombinasi linier
+    dari gen ke-$k$ dengan parameter pengendali $\alpha$, di mana $0 \le \alpha \le 1$:
+    \[
+        \text{Offspring 1}: 
+        \langle x_1, \dots, x_{k-1},\, \alpha y_k + (1-\alpha)x_k,\, \dots, x_n \rangle
+    \]
+    \[
+        \text{Offspring 2}: 
+        \langle y_1, \dots, y_{k-1},\, \alpha x_k + (1-\alpha)y_k,\, \dots, y_n \rangle
+    \]
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{images/single arithmetic.png}
+    \caption{\textit{Single Arithmetic Crossover}}
+    \label{fig:Single Arithmetic}
+\end{figure}
+
+
+\section{Simple Arithmetic Crossover}
+\begin{enumerate}
+    \item Dua \textit{parent} direpresentasikan sebagai:
+    \[
+        \text{Parent 1: } \langle x_1, \dots, x_n \rangle,\qquad
+        \text{Parent 2: } \langle y_1, \dots, y_n \rangle
+    \]
+
+    \item Pilih secara acak satu gen $(k)$ yang akan menjadi titik pembatas \textit{crossover}.
+
+    \item Hasilnya adalah dua \textit{offspring} dengan kombinasi linier dari gen ke-$(k+1)$ hingga $n$:
+
+    \[
+    \begin{aligned}
+        \text{Offspring 1: } \langle
+        &x_1, \dots, x_k, \\
+        &\alpha y_{k+1} + (1-\alpha)x_{k+1},\ \dots,\ 
+         \alpha y_n + (1-\alpha)x_n 
+        \rangle
+    \end{aligned}
+    \]
+
+    \[
+    \begin{aligned}
+        \text{Offspring 2: } \langle
+        &y_1, \dots, y_k, \\
+        &\alpha x_{k+1} + (1-\alpha)y_{k+1},\ \dots,\ 
+         \alpha x_n + (1-\alpha)y_n 
+        \rangle
+    \end{aligned}
+    \]
+
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{images/simple arithmetic.png}
+    \caption{\textit{Simple Arithmetic Crossover}}
+    \label{fig:Simple Arithmetic}
+\end{figure}
+
+\section{Whole Arithmetic Crossover}
+\begin{enumerate}
+    \item Dua \textit{parent} direpresentasikan sebagai:
+    \[
+        \text{Parent 1: } \langle x_{1}, \ldots, x_{n} \rangle, \qquad
+        \text{Parent 2: } \langle y_{1}, \ldots, y_{n} \rangle
+    \]
+
+    \item Untuk setiap gen ke-$i$ ($i = 1,2,\ldots,n$), \textit{offspring} dibentuk melalui kombinasi linier dari gen kedua parent dengan parameter pengendali $\alpha$, di mana $0 \le \alpha \le 1$:
+    \[
+        \text{Offspring 1: }z^{1}_{i} = \alpha\, y_{i} + (1-\alpha)\, x_{i}
+    \]
+    \[
+        \text{Offspring 2: }z^{2}_{i} = \alpha\, x_{i} + (1-\alpha)\, y_{i}
+    \]
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{images/whole arithmetic.png}
+    \caption{\textit{Whole Arithmetic Crossover}}
+    \label{fig:Whole Arithmetic}
+\end{figure}

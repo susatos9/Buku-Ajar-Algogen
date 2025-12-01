@@ -1,7 +1,8 @@
 \chapter{Teori Skema Holland}
 
 \section{Apa itu Skema?}
-Skema adalah template formal yang didefinisikan di atas alfabet $\{0,1,*\}$. Untuk panjang string tetap $l$, sebuah skema
+Skema adalah template formal yang didefinisikan di atas alfabet $\{0,1,*\}$ dimana * disebut sebagai \textit{dont care}. 
+Untuk panjang string tetap $l$, sebuah skema
 \[ H \in \{0,1,*\}^l \]
 menentukan nilai yang dibutuhkan pada beberapa lokus dan membiarkan lokus lain tidak ditentukan (simbol "don't care"). Misalkan $\Sigma = \{0,1\}$ dan $\Sigma^l$ himpunan semua string biner panjang-$l$. Kita mengatakan sebuah string konkret $s\in\Sigma^l$ memenuhi skema $H$ (tulis $s\in[H]$) jika setiap posisi yang terdefinisi pada $H$ cocok dengan $s$:
 \begin{equation}

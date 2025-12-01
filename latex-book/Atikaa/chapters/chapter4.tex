@@ -1,0 +1,131 @@
+\chapter{Selection}
+
+\section{Definisi Selection}
+\textit{Selection} adalah proses memilih individu dari populasi untuk dijadikan \textit{parent} dalam proses \textit{crossover}. Proses ini menentukan individu mana yang akan menghasilkan \textit{offspring} pada generasi berikutnya dan berapa banyak \textit{offspring} yang akan dihasilkan. Tujuan utama selection adalah memberi peluang lebih besar kepada individu dengan fitness lebih tinggi untuk dipilih, dengan harapan \textit{offspring} yang dihasilkan juga memiliki fitness yang lebih tinggi. Dengan demikian, \textit{selection} berfungsi sebagai mekanisme yang mendorong algoritma genetika menuju solusi optimal melalui peningkatan kualitas populasi dari generasi ke generasi.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/selection.png} 
+    \caption{Menunjukkan proses dasar \textit{selection}}
+    \label{fig:dasar selection}
+\end{figure}
+
+\textit{Selection pressure} adalah ukuran seberapa besar individu dengan fitness lebih tinggi diunggulkan untuk dipilih dibanding individu lain. Semakin tinggi \textit{selection pressure}, semakin besar peluang individu terbaik terpilih. \textit{Pressure} ini berperan penting karena mendorong algoritma genetika untuk terus meningkatkan rata-rata fitness populasi dari satu generasi ke generasi berikutnya.
+
+Besarnya \textit{selection pressure} sangat mempengaruhi \textit{convergence rate} algoritma genetika. Jika \textit{pressure} tinggi, algoritma genetika akan lebih cepat mencapai solusi, tetapi ada risiko berhenti terlalu cepat pada solusi yang salah (\textit{premature convergence}). Sebaliknya, jika \textit{pressure} terlalu rendah, proses evolusi menjadi lambat karena individu terbaik tidak cukup banyak disebarkan.
+
+Oleh karena itu, diperlukan keseimbangan. \textit{Selection} harus cukup kuat untuk mempercepat pencarian solusi, tetapi juga tetap menjaga \textit{population diversity} agar variasi dalam populasi tidak hilang. Dengan cara ini, algoritma genetika dapat menghindari \textit{premature convergence} dan tetap memiliki peluang menemukan solusi yang optimal atau mendekati optimal.
+
+\section{Fitness Proportionate Selection (FPS)}
+Algoritma genetika yang dikembangkan oleh Holland menggunakan Fitness Proportionate Selection (FPS), di mana \textit{expected value} dari sebuah individu (yaitu jumlah harapan berapa kali individu tersebut akan terpilih untuk reproduksi) dihitung sebagai fitness individu tersebut dibagi dengan rata-rata fitness populasi.
+
+Dalam metode ini, setiap individu dapat terpilih menjadi \textit{parent} dengan probabilitas yang sebanding dengan nilai fitness-nya. Oleh karena itu, individu dengan fitness lebih tinggi memiliki peluang lebih besar untuk melakukan reproduksi dan menyebarkan karakteristiknya ke generasi berikutnya. Dengan demikian, metode ini memberikan \textit{selection pressure} pada individu-individu yang lebih fit dalam populasi, sehingga mendorong evolusi menuju individu yang lebih baik seiring waktu.
+
+\begin{enumerate}
+    \item Roulette Wheel Selection \\
+    Skema \textit{selection} paling sederhana adalah \textit{roulette-wheel selection}, yang juga disebut \textit{stochastic sampling with replacement}. Ini merupakan algoritma stokastik dan melibatkan teknik berikut:
+    
+    Individu dipetakan ke segmen-segmen berurutan pada sebuah garis, di mana ukuran setiap segmen sama besar dengan nilai fitness individu tersebut. Sebuah bilangan acak dihasilkan, dan individu yang segmennya mencakup bilangan acak tersebut dipilih. Proses ini diulangi sampai jumlah individu yang diinginkan tercapai yang disebut mating population. Teknik ini dianalogikan seperti \textit{roulette wheel}, di mana setiap irisan sebanding ukurannya dengan nilai fitness.
+
+    \begin{table}[H]
+    \centering
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|}
+        \hline
+        Number of Individual & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 \\
+        \hline
+        Fitness Value & 2.0 & 1.8 & 1.6 & 1.4 & 1.2 & 1.0 & 0.8 & 0.6 & 0.4 & 0.2 & 0.0 \\
+        \hline
+        Selection Probability & 0.18 & 0.16 & 0.15 & 0.13 & 0.11 & 0.09 & 0.07 & 0.06 & 0.03 & 0.02 & 0.0 \\
+        \hline
+    \end{tabular}%
+    }
+    \caption{\textit{Selection probability} dan \textit{fitness value}}
+    \label{tab:RW Selection}
+    \end{table}
+
+Tabel 4.1 menunjukkan probabilitas \textit{selection} untuk 11 individu, \textit{linear ranking} dengan \textit{selective pressure} sebesar 2, bersamaan dengan nilai fitness-nya. Individu 1 adalah individu dengan fitness tertinggi dan menempati interval terbesar, sedangkan individu 10 sebagai individu dengan fitness terendah kedua memiliki interval terkecil pada garis. Individu 11, dengan fitness paling rendah, memiliki nilai fitness = 0 dan tidak mendapat kesempatan untuk reproduksi. \\
+
+Untuk memilih \textit{mating population}, sejumlah bilangan acak yang terdistribusi \textit{uniformly} (terdistribusi seragam antara 0.0 dan 1.0) dihasilkan secara independen. \\
+
+Sampel dari 6 bilangan acak: \\
+$0.81, 0.32, 0.96, 0.01, 0.65, 0.42$ \\
+
+Gambar 4.2 menunjukkan proses \textit{selection} individu untuk contoh pada tabel 4.1, beserta dengan \textit{sample trial} di atas.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/roulette wheel selection.png} 
+    \caption{\textit{Roulette-wheel selection}}
+    \label{fig:rw selection}
+\end{figure}
+
+Setelah \textit{selection}, \textit{mating pool} terdiri dari individu: \\
+$1, 2, 3, 5, 6, 9$ \\
+
+Kekurangan pada \textit{roulette-wheel selection} meskipun memberikan \textit{zero bias}, tetapi tidak menjamin \textit{minimum spread}. \\
+    
+    \item Baker’s SUS (Stochastic Universal Sampling) \\
+    Stochastic Universal Sampling (SUS) memberikan \textit{zero bias} dan \textit{minimum spread}. Individu dipetakan ke segmen-segmen berurutan pada sebuah garis, di mana ukuran setiap segmen sama dengan nilai fitness-nya, persis seperti pada \textit{roulette-wheel selection}. Pada metode ini, pointers yang berjarak sama ditempatkan di atas garis sebanyak jumlah individu yang akan dipilih. Misalkan, NPointer adalah jumlah individu yang akan dipilih, maka jarak antar pointer adalah 1/NPointer, dan posisi pointer pertama ditentukan oleh bilangan acak yang dihasilkan dalam rentang [0, 1/NPointer]. \\
+
+    Sebagai contoh, untuk memilih 6 individu, jarak antar pointer adalah 1/6 = 0,167. Gambar 4.3 menunjukkan proses selection untuk contoh di atas. \\
+
+    Sampel bilangan acak tunggal dalam rentang [0, 0,167]: \\
+    0.1 \\
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/stochastic universal sampling.png} 
+    \caption{\textit{Stochastic Universal Sampling}}
+    \label{fig:SUS}
+\end{figure}
+
+Setelah \textit{selection}, \textit{mating pool} terdiri dari individu: \\
+1, 2, 3, 4, 6, 8 \\
+
+\textit{Stochastic Universal Sampling} memastikan pemilihan \textit{offspring} yang lebih mendekati nilai yang seharusnya dibandingkan dengan \textit{roulette-wheel selection}.
+
+\end{enumerate}
+
+\section{Rank-Based Selection}
+\textit{Ranked-Based Selection} memperkenalkan pendekatan berbeda pada \textit{selection} dari algoritma genetika. Alih-alih langsung menggunakan nilai fitness untuk menentukan probabilitas \textit{selection}, individu dalam populasi terlebih dahulu diurutkan (\textit{ranking}) berdasarkan nilai fitness-nya, kemudian diberikan rank pada masing-masing individu. Probabilitas seleksi kemudian dihitung berdasarkan rank tersebut, bukan nilai fitness aktual. 
+
+Pendekatan \textit{rank-based} ini membantu mengurangi masalah yang terkait dengan seleksi langsung berbasis fitness, seperti \textit{premature convergence} dan dominasi beberapa individu yang sangat fit pada tahap awal proses optimasi. Dengan memberikan \textit{rank} dan menggunakannya untuk \textit{selection}, \textit{Ranked-Based Selection} menyediakan \textit{selection pressure} yang lebih seimbang dan terkontrol, memungkinkan eksplorasi ruang pencarian yang lebih baik serta menjaga keragaman (\textit{diversity}) dalam populasi.
+
+\textit{Ranking} biasanya diberikan secara linear atau eksponensial, di mana individu terbaik menerima rank tertinggi dan individu terburuk menerima rank terendah. Probabilitas seleksi kemudian dihitung berdasarkan \textit{ranking} tersebut dengan menggunakan formula atau \textit{mapping function} yang telah ditentukan. \textit{Mapping function} ini dapat disesuaikan untuk mengontrol \textit{selection pressure}, di mana \textit{pressure} lebih tinggi akan lebih menguntungkan individu dengan rank tertinggi, sedangkan \textit{pressure} lebih rendah memberikan distribusi probabilitas seleksi yang lebih merata.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{images/rank-based1.png} 
+    \label{fig:Ranked-based1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{images/rank-based2.png}
+    \caption{Menunjukkan bagaimana situasi berubah setelah merubah fitness ke \textit{order number}}
+    \label{fig:Ranked-based2}
+\end{figure}
+
+\section{Tournament Selection}
+\textit{Tournament selection} adalah mekanisme \textit{selection} dalam yang kuat dan banyak digunakan dalam algoritma genetika karena mampu menjaga keseimbangan antara \textit{diversity maintenance} dan \textit{selective pressure}. Berbeda dengan \textit{roulette-wheel selection} yang secara langsung bergantung pada fitness individu relatif terhadap total fitness populasi, \textit{tournament selection} bekerja dengan cara mengadakan “turnamen” di antara subset individu, dan pemenang dari setiap turnamen dipilih untuk reproduksi.
+
+Konsep utama \textit{tournament selection} cukup sederhana, alih-alih mempertimbangkan seluruh populasi sekaligus, subset individu dipilih secara acak untuk saling berkompetisi. Individu dengan fitness tertinggi dalam “turnamen” tersebut kemudian dipilih. Proses ini diulang hingga jumlah individu yang diinginkan untuk reproduksi tercapai.
+
+Metode ini memiliki beberapa keunggulan, yaitu \textit{tournament selection} tetap menjaga \textit{diversity} karena individu dengan fitness rendah masih memiliki kesempatan untuk ikut serta dalam turnamen. Selain itu, metode ini memungkinkan \textit{selective pressure} disesuaikan dengan mengatur ukuran turnamen.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{images/tournament.png}
+    \caption{\textit{Tournament selection}}
+    \label{fig:Tournament selection}
+\end{figure}
+
+Mekanisme \textit{Tournament Selection}:
+\begin{enumerate}
+    \item Tentukan ukuran turnamen ($k$), yaitu jumlah individu yang ikut dalam setiap turnamen.
+    \item Pilih $k$ individu secara acak dari populasi.
+    \item Bandingkan nilai fitness individu-individu tersebut dan pilih individu dengan fitness tertinggi sebagai pemenang.
+    \item Masukkan pemenang ke dalam \textit{mating pool}.
+    \item Ulangi langkah 2–4 hingga jumlah individu yang diinginkan tercapai.
+\end{enumerate}

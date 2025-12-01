@@ -1,28 +1,7 @@
 \chapter{Apa itu Algoritma Genetika?}
-
-  \section{Pendahuluan}
     Algoritma Genetika (GA) adalah metode pencarian dan optimasi acak yang mengambil inspirasi dari evolusi alami \cite{holland1975adaptation, goldberg1989genetic}. Daripada meningkatkan satu solusi kandidat, GA mempertahankan populasi solusi potensial dan menerapkan operator yang terinspirasi secara biologis—seleksi, rekombinasi (crossover), dan mutasi—untuk menciptakan generasi solusi berturut-turut. Pendekatan berbasis populasi ini memungkinkan eksplorasi beberapa wilayah ruang pencarian secara paralel dan, bersama dengan variasi stokastik, sering membantu algoritma menghindari terjebak dalam optimum lokal.
 
     GA sangat berguna untuk masalah dengan ruang pencarian yang besar, kompleks, atau kurang dipahami di mana informasi gradien tidak tersedia atau tidak dapat diandalkan. Fleksibilitas mereka dalam representasi dan operator membuat mereka dapat diterapkan pada berbagai domain, dari optimasi kombinatorial hingga penyetelan parameter kontinu dan regresi simbolik.
-
-    \begin{table}[H]
-      \centering
-        \begin{tabular}{cccc}
-          \toprule
-          Individu & Biner & Desimal & Fitness \\
-          \midrule
-            1 & 01101 & 13 & 169 \\
-            2 & 11000 & 24 & 576 \\
-            3 & 01000 & 8 & 64 \\
-            4 & 10011 & 19 & 361 \\
-          \bottomrule
-        \end{tabular}
-      \caption{Contoh Populasi Awal}
-    \end{table}
-
-  Tabel di atas menunjukkan populasi awal kecil yang dikodekan dalam biner, bersama dengan nilai desimal masing-masing individu yang didekodekan dan fitnessnya. Contoh sederhana ini menggambarkan bagaimana solusi kandidat direpresentasikan dan dievaluasi, yang merupakan langkah pertama dalam implementasi algoritma genetika apa pun.
-
-  Setelah inisialisasi, GA secara iteratif mengevaluasi individu, memilih orang tua berdasarkan fitness, menerapkan crossover dan mutasi untuk menghasilkan keturunan, dan kemudian membentuk generasi berikutnya. Melalui siklus berulang ini, populasi cenderung membaik dan algoritma konvergen ke solusi berkualitas tinggi, tunduk pada pengkodean yang dipilih, fungsi fitness, dan pengaturan operator.
 
   \section{Inspirasi Biologis}
     Algoritma genetika meminjam ide-ide inti mereka dari teori seleksi alam dan adaptasi. Dalam populasi biologis, variasi muncul melalui rekombinasi dan mutasi, individu bersaing untuk sumber daya yang terbatas, dan mereka yang memiliki sifat turun-temurun yang memberikan keberhasilan reproduktif yang lebih tinggi cenderung meninggalkan lebih banyak keturunan. Selama banyak generasi proses ini mengarah pada populasi yang lebih beradaptasi dengan lingkungan mereka; kerangka GA mengabstraksi mekanisme ini untuk mendorong peningkatan solusi kandidat dalam proses pencarian \cite{holland1975adaptation, mitchell1996introduction}.

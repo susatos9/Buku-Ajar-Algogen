@@ -1,0 +1,152 @@
+\chapter{Crossover untuk Permutation Crossover}
+\textit{Crossover} pada \textit{permutation chromosome} merupakan proses rekombinasi genetik dalam algoritma genetika yang diterapkan pada kromosom yang direpresentasikan sebagai permutasi, yaitu urutan elemen yang masing-masing harus muncul tepat satu kali. Representasi ini umum digunakan pada permasalahan optimasi kombinatorial seperti \textit{Travelling Salesman Problem} (TSP), \textit{job scheduling}, dan routing, di mana solusi berupa sebuah urutan yang valid.
+
+Berbeda dengan \textit{crossover} pada binary, integer, atau real chromosome, mekanisme \textit{crossover} untuk \textit{permutation chromosome} tidak dapat secara langsung menukar substring antar parent, karena tindakan tersebut berpotensi merusak sifat permutasi, seperti munculnya elemen duplikat atau hilangnya elemen tertentu. Oleh karena itu, berbagai metode \textit{crossover} khusus dikembangkan untuk memastikan bahwa \textit{offspring} tetap mempertahankan struktur permutasi sambil mewarisi sebanyak mungkin informasi penting dari \textit{parent}, terutama pola urutan dan hubungan antar elemen.
+
+\section{Order Crossover}
+\begin{enumerate}
+    \item Pilih dua titik potong (TP1 dan TP2) pada kromosom.\\
+    Dua posisi dalam kromosom dipilih sebagai batas segmen. Segmen gen di antara TP1 dan TP2 dari masing-masing \textit{parent} disalin langsung ke posisi yang sama pada offspring.
+    \item Salin segmen dari parent ke offspring. \\
+    \begin{itemize}
+        \item Pada \textit{offspring} 1, segmen dari \textit{parent} 1 ditempatkan pada posisi yang sama.
+        \item Pada \textit{offspring} 2, segmen dari \textit{parent} 2 ditempatkan pada posisi yang sama.
+    \end{itemize}
+    \item Mengisi sisa posisi dengan urutan parent lain. \\
+    \begin{itemize}
+        \item Pengisian dilakukan dengan menempatkan gen-gen dari \textit{parent} 2 yang belum muncul pada segmen \textit{offspring} 1, dimulai dari posisi setelah TP2 dan bergerak melingkar sesuai urutan kemunculan gen pada \textit{parent} 2.
+        \item Pengisian dilakukan dengan menempatkan gen-gen dari \textit{parent} 1 yang belum muncul pada segmen \textit{offspring} 2, dimulai dari posisi setelah TP2 dan bergerak melingkar sesuai urutan kemunculan gen pada \textit{parent} 1.
+    \end{itemize}
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{images/order crossover.png}
+    \caption{\textit{Order Crossover}}
+    \label{fig:Order}
+\end{figure}
+
+\section{Partially Mapped Crossover (PMX)}
+\begin{enumerate}
+    \item Pilih dua titik potong (TP1 dan TP2) pada kromosom. \\
+    Dua posisi dipilih secara acak sebagai batas segmen. Segmen gen di antara TP1 dan TP2 dari \textit{parent} 1 disalin langsung ke posisi yang sama pada \textit{offspring} 1.
+    \item Identifikasi elemen dari \textit{parent} 2 yang berada dalam segmen namun belum tersalin ke \textit{offspring} 1.\\
+    Mulai dari TP1, periksa gen-gen pada segmen \textit{parent} 2. Setiap gen dalam segmen \textit{parent} 2 yang belum muncul dalam segmen \textit{offspring} 1 dicatat sebagai elemen yang perlu dipetakan.
+    \item Untuk setiap elemen tersebut (misal $i$), tentukan elemen pasangan dari \textit{parent} 1 (misal $j$). \\
+    Pasangan $i$ adalah gen \textit{parent} 1 yang berada pada posisi yang sama di dalam segmen TP1–TP2. Elemen $j$ ini sudah berada dalam \textit{offspring} 1 sehingga posisinya tidak boleh ditempati lagi.
+    \item Tempatkan $i$ ke posisi tempat $j$ berada dalam \textit{parent} 2. \\
+    Posisi $j$ pada \textit{parent} 2 adalah posisi target untuk menempatkan $i$ di \textit{offspring} 1, karena $j$ sudah digunakan dalam segmen.
+    \item Jika posisi tersebut sudah terisi oleh elemen lain (misal $k$), lakukan pemetaan ulang. \\
+    Jika posisi target telah terisi, maka $i$ harus ditempatkan pada posisi elemen $k$ dalam \textit{parent} 2. Proses ini diulangi sampai ditemukan posisi kosong bagi $i$ dalam \textit{offspring} 1.
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{images/PMX 1.png}
+    \label{fig:PMX 1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{images/PMX 2.png}
+    \caption{\textit{Partially Mapped Crossover}}
+    \label{fig:PMX}
+\end{figure}
+
+\section{Cycle Crossover}
+\begin{enumerate}
+    \item Mulai siklus dari posisi pertama yang belum digunakan. \\
+    Pilih posisi pertama pada \textit{parent} 1 yang belum masuk siklus. Gen pada posisi ini menjadi elemen awal siklus.
+    \item Cari pasangan gen di \textit{parent} 2. \\
+    Lihat gen yang berada di posisi yang sama pada \textit{parent 2}. Gen ini akan menunjukkan posisi berikutnya yang harus dimasukkan ke dalam siklus.
+    \item Tentukan posisi gen tersebut di \textit{parent} 1. \\
+    Temukan posisi gen yang sama di \textit{parent} 1. Tambahkan gen ini ke siklus yang sedang dibuat.
+    \item Ulangi langkah 2–3 hingga siklus selesai. \\
+    Proses dilanjutkan hingga kembali ke gen awal dari \textit{parent} 1, menandai satu siklus selesai.
+    \item Bentuk \textit{offspring} dengan memilih siklus secara bergantian. \\
+    Setelah semua siklus terbentuk, ambil siklus pertama dari \textit{parent} 1, siklus kedua dari \textit{parent} 2, dan seterusnya, hingga terbentuk \textit{offspring} baru.
+
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{images/cycle crossover.png}
+    \caption{\textit{Cycle Crossover}}
+    \label{fig:Cycle}
+\end{figure}
+
+\section{Edge Crossover}
+\begin{enumerate}
+    \item Buat \textit{edge table} (\textit{adjacency list}). \\
+    Untuk setiap gen, catat semua gen yang terhubung dengannya pada kedua \textit{parent}. Jika \textit{edge} muncul di kedua \textit{parent}, beri tanda $+$(\textit{common edge}).
+    \item Pilih gen awal secara acak. \\
+    Masukkan gen ini ke \textit{offspring} dan tetapkan sebagai \textit{current element}.
+    \item Hapus referensi gen saat ini dari tabel. \\
+    Setelah gen ditambahkan ke \textit{offspring}, hapus semua kemunculannya dari daftar tetangga semua gen.
+    \item Pilih gen berikutnya.
+    \begin{itemize}
+        \item Jika ada \textit{common edge}, pilih gen itu sebagai \textit{next element}.
+        \item Jika tidak ada \textit{common edge}, pilih gen dari daftar tetangga yang memiliki daftar tetangga paling pendek.
+        \item Jika ada beberapa kandidat sama, pilih secara acak.
+    \end{itemize}
+    \item Tangani daftar kosong. \\
+    Jika daftar gen berikutnya kosong, periksa ujung \textit{offspring} lainnya untuk diperluas; jika tidak memungkinkan, pilih gen baru secara acak. Hanya dalam kasus terakhir inilah \textit{foreign edge} bisa muncul.
+    \item Proses diulang hingga semua gen terisi.
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{images/parent edge.png}
+    \caption{\textit{Parent} untuk \textit{Edge Crossover}}
+    \label{fig:Parent Edge}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|}
+        \hline
+        \textbf{Element} & \textbf{Edges} \\
+        \hline
+        1 & 2, 5, 4, 9 \\
+        \hline
+        2 & 1, 3, 6, 8 \\
+        \hline
+        3 & 2, 4, 7, 9 \\
+        \hline
+        4 & 1, 3, 5, 9 \\
+        \hline
+        5 & 1, 4, 6+ \\
+        \hline
+        6 & 2, 5+, 7 \\
+        \hline
+        7 & 3, 6, 8+ \\
+        \hline
+        8 & 2, 7+, 9 \\
+        \hline
+        9 & 1, 3, 4, 8 \\
+        \hline
+    \end{tabular}
+    \caption{\textit{Edge Table}}
+    \label{tab:edge-table}
+\end{table}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|c|p{2cm}|c|c|}
+\hline
+\textbf{Choices} & \textbf{Element Selected} & \textbf{Reason} & \textbf{Partial Result} \\ \hline
+All & 1 & Random & [1] \\ \hline
+2, 5, 4, 9 & 5 & Shortest List & [1 5] \\ \hline
+4, 6 & 6 & Common Edge & [1 5 6] \\ \hline
+2, 7 & 2 & Random Choice & [1 5 6 2] \\ \hline
+3, 8 & 8 & Shortest List & [1 5 6 2 8] \\ \hline
+7, 9 & 7 & Common Edge & [1 5 6 2 8 7] \\ \hline
+3 & 3 & Only Item in List & [1 5 6 2 8 7 3] \\ \hline
+4, 9 & 9 & Random Choice & [1 5 6 2 8 7 3 9] \\ \hline
+4 & 4 & Last Element & [1 5 6 2 8 7 3 9 4] \\ \hline
+\end{tabular}
+\caption{\textit{Permutation Construction}}
+\end{table}
+
+
+

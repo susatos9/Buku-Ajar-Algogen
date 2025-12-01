@@ -1,0 +1,61 @@
+\chapter{Encoding}
+Dalam algoritma genetika, salah satu aspek yang perlu diperhatikan adalah bagaimana suatu solusi direpresentasikan. Oleh karena itu, perlu ditetapkan bentuk encoding (pengkodean) yang paling sesuai dengan karakteristik permasalahan yang akan diselesaikan. Sama seperti metode pencarian atau pembelajaran lainnya, bagaimana encoding dilakukan terhadap kandidat-kandidat solusi merupakan salah satu faktor utama yang menentukan keberhasilan kesuksesan algoritma genetika.
+
+Pada banyak aplikasi, individu direpresentasikan sebagai string bit dengan panjang dan urutan yang telah ditentukan. Namun, seiring berkembangnya penelitian berbagai bentuk encoding lain juga telah dieksplorasi untuk menangani tipe masalah yang tidak cocok direpresentasikan secara biner.
+
+\section{Definisi Encoding}
+Encoding adalah proses merepresentasikan gen-gen pada sebuah individu. Representasi ini dapat menggunakan bit, angka, tree, larik (array), list, maupun objek lainnya. Pemilihan jenis encoding umumnya bergantung pada karakteristik masalah dan pendekatan penyelesaian yang digunakan. Sebagai contoh, representasi encoding dapat dilakukan menggunakan bilangan bulat maupun real.
+
+\section{Binary Encoding}
+Binary encoding, yaitu representasi dalam bentuk string bit, merupakan jenis encoding yang paling sederhana sekaligus banyak digunakan. Banyak penelitian dalam awal algoritma genetika, termasuk Holland dalam konsep \textit{schema} yang menggunakan binary encoding. Pada binary encoding, setiap kromosom dikodekan menjadi suatu string biner. Tiap-tiap bit didalamnya merepresentasikan suatu fitur atau karakteristik dari solusi tersebut. Binary encoding dapat menyimpan banyak informasi dengan jumlah alel yang terbatas (misal 0 atau 1) dibandingkan dengan representasi desimal yang melibatkan lebih banyak nilai alel.
+
+\begin{table}[h!]
+\centering
+\begin{tabularx}{\textwidth}{|c|>{\centering\arraybackslash}X|}
+\hline
+\texttt{Kromosom 1} & $1 1 0 1 0 0 0 1 1 0 1 0$ \\
+\hline
+\texttt{Kromosom 2} & $0 1 1 1 1 1 1 1 1 1 0 0$ \\
+\hline
+\end{tabularx}
+\caption{Contoh Kromosom dengan binary encoding}
+\end{table}
+
+Di sisi lain, jenis encoding ini bersifat tidak alami untuk banyak permasalahan yang variabelnya berupa bilangan real. Akibatnya, penerapannya sering membutuhkan langkah koreksi tambahan setelah operasi genetik dilakukan agar kromosom tetap merepresentasikan solusi yang valid. \\
+
+\section{Value Encoding}
+Pada banyak permasalahan, nilai-nilai yang harus direpresentasikan bersifat kompleks sehingga sulit direpresentasikan secara tepat menggunakan representasi biner. Pada permasalahan seperti inilah digunakan value encoding. Dalam jenis encoding ini, setiap kromosom direpresentasikan sebagai \textit{string of values}, di mana setiap nilai pada string dapat berupa apa pun yang relevan dengan karakteristik permasalahan mulai dari bilangan bulat, huruf, bilangan real hingga jenis nilai lainnya. Representasi ini memberikan fleksibilitas tinggi dalam menggambarkan struktur solusi yang kompleks.
+
+ \begin{table}[h!]
+\centering
+\begin{tabularx}{\textwidth}{|c|>{\centering\arraybackslash}X|}
+\hline
+\texttt{Kromosom A} & $1.2324 5.3242 0.4556 2.3293 2.4545$ \\
+\hline
+\texttt{Kromosom B} & ABDJEIFJDHDIERJFDLDFLEGT \\
+\hline
+\texttt{Kromosom C} & (back), (back), (right), (forward), (left) \\
+\hline
+\end{tabularx}
+\caption{Contoh Kromosom dengan value encoding}
+\end{table}   
+
+\section{Permutation Encoding}
+Ada beberepa permasalahan tertentu yang tidak menitikberatkan representasi kromosom pada nilai setiap gen secara individual, melainkan pada posisi kemunculan gen tersebut di dalam urutan. Pendekatan ini umum dijumpai pada permasalahan \textit{ordering problem}. Dalam representasi ini, setiap gen biasanya berupa bilangan bulat atau real yang merepresentasikan angka dalam suatu urutan.
+
+\begin{table}[h!]
+\centering
+\begin{tabularx}{\textwidth}{|c|>{\centering\arraybackslash}X|}
+\hline
+\texttt{Kromosom A} & $1 5 3 2 6 4 7 9 8$ \\
+\hline
+\texttt{Kromosom B} & $8 5 6 7 2 3 1 4 9$ \\
+\hline
+\end{tabularx}
+\caption{Contoh Kromosom dengan permutation encoding}
+\end{table}
+
+\section{Tree Encoding}
+Tree encoding paling sering digunakan untuk merepresentasikan ekspresi program yang mengalami perubahan terus-menerus dalam \textit{genetic programming}. Setiap kromosom direpresentasikan sebagai sebuah \textit{Tree} yang terdiri dari objek seperti fungsi atau perintah dalam suatu bahasa pemrograman. Tree encoding memiliki beberapa keunggulan, salah satunya adalah kemampuannya untuk membuka ruang pencarian yang luas, karena pada dasarnya \textit{Tree} dengan ukuran apapun dapat dibentuk melalui operasi \textit{crossover} dan mutasi. \\
+
+Namun, keterbukaan ini dapat menjadi kelemahan dari metode encoding ini. \textit{Tree} yang terbentuk berpotensi menjadi terlalu besar dan sulit dikendalikan, sehingga dapat menghambat pembentukan kandidat solusi yang lebih terstruktur dan hierarkis. Selain itu, \textit{Tree} yang dihasilkan cenderung sulit untuk diinterpretasikan dan disederhanakan karena ukurannya yang besar.
