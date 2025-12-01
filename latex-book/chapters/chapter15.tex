@@ -1,1 +1,87 @@
-\chapter{Hybrid GA}
+\chapter{Hybridization pada Genetic Algorithm}
+
+\section{Pendahuluan}
+Hybridization pada Genetic Algorithm (GA) merupakan paradigma pengembangan metaheuristik yang mengkombinasikan eksplorasi ruang solusi dengan algoritma lain yang memiliki keunggulan dalam eksploitasi. Tujuan utama hybridization adalah meningkatkan efisiensi pencarian, mengurangi \textit{premature convergence}, serta memperbaiki kualitas solusi dalam masalah-masalah optimasi nyata yang kompleks dan multimodal. Fenomena ini sangat berkembang pesat seiring tuntutan aplikasi dunia nyata yang membutuhkan solusi presisi tinggi dan efisiensi komputasi lebih baik dibanding GA standar \cite{gu2022}.
+
+\section{Konsep Dasar Hybridization dalam GA}
+Konsep hybridization dalam GA didasarkan pada prinsip bahwa kombinasi dua atau lebih metode optimasi dapat menyeimbangkan kekuatan eksplorasi (\textit{global search}) dari GA dan eksploitasi (\textit{local search} atau \textit{problem-specific operator}) dari algoritma lain. Contoh nyata adalah penggabungan GA dengan \textit{local search} membentuk algoritma Memetic yang mampu memanfaatkan keunggulan evolusi populasi serta perbaikan solusi secara simultan.
+
+\section{Klasifikasi Hybrid Genetic Algorithm}
+
+\begin{itemize}
+    \item \textbf{Low Level Hybridization}: Integrasi terjadi pada level operator atau komponen spesifik GA (misal, \textit{local search} menggantikan atau melengkapi \textit{mutation}/\textit{crossover} dalam \textit{pipeline} generasi \textit{offspring}).
+    
+    \item \textbf{High Level Hybridization}: Komponen utama tetap berjalan terpisah dan hasil/solusi dipertukarkan di interval tertentu (misal, GA dan Simulated Annealing bekerja paralel serta bertukar solusi terbaik).
+    
+    \item \textbf{Tight Coupling}: Komponen hybrid berjalan secara erat (\textit{ingrained}) di satu kerangka algoritma, di mana solusi/representasi dapat berubah secara sinkron dalam satu proses evolusi.
+    
+    \item \textbf{Loose Coupling}: Komponen digabungkan longgar, di mana setiap metode memiliki ruang/cara berjalan sendiri sebelum hasilnya saling dipertukarkan dalam siklus tertentu.
+\end{itemize}
+
+\section{Common Hybridization Partners}
+
+\begin{itemize}
+    \item \textbf{GA + Local Search (Memetic Algorithm)}: \textit{Local search} (misal, Hill Climbing, 2-Opt) diaplikasikan pada sebagian atau seluruh \textit{offspring}/populasi setelah tahap GA. Terbukti sangat efektif dalam \textit{combinatorial optimization} seperti TSP, JSSP.
+    
+    \item \textbf{GA + Simulated Annealing}: Hybrid ini biasanya menggunakan SA sebagai \textit{post-processing} untuk solusi yang dihasilkan GA, atau integrasi kedua skema secara berselang-seling.
+    
+    \item \textbf{GA + Hill Climbing}: Mirip \textit{memetic algorithm}, Hill Climbing diterapkan untuk mencari \textit{local optima} setelah langkah mutasi/\textit{crossover}.
+    
+    \item \textbf{GA + Machine Learning}: GA digunakan untuk optimasi \textit{hyperparameter}, arsitektur \textit{neural network}, atau proses \textit{feature selection} pada model ML \cite{majhi2025}.
+    
+    \item \textbf{GA + Particle Swarm Optimization}: Keduanya dikombinasi untuk memanfaatkan keunggulan eksplorasi PSO dan rekombinasi GA, misal pada pembangkitan populasi baru.
+    
+    \item \textbf{GA + Fuzzy Logic}: \textit{Fuzzy logic} digunakan untuk representasi \textit{fitness} ataupun penentuan adaptif operator serta pengambilan keputusan dalam hybrid GA.
+    
+    \item \textbf{GA + Hybrid Constraint Solvers}: Misal kombinasi GA dengan Dynamic Programming (DP) untuk optimasi terstruktur, atau Ant Colony Optimization (ACO) untuk \textit{routing problems}.
+\end{itemize}
+
+\section{Arsitektur Hybrid Genetic Algorithm}
+Terdapat beberapa model arsitektur utama dalam HGA:
+
+\begin{itemize}
+    \item \textbf{Model Sequential}: Proses GA dan mitra hybrid dijalankan bergantian atau secara serial (misal, setiap generasi GA diikuti \textit{local search}, atau sebaliknya).
+    
+    \item \textbf{Model Parallel}: GA dikombinasikan dengan metode lain dalam arsitektur paralel menggunakan \textit{multiple population}/\textit{islands} yang tiap-nya menjalankan strategi berbeda, biasanya terhubung lewat mekanisme migrasi solusi \cite{majhi2025}.
+    
+    \item \textbf{Model Adaptive (Self Adaptive)}: Algoritma dapat menyesuaikan sendiri kapan dan metode apa yang digunakan untuk hibridisasi berdasarkan indikator performa seperti stagnasi, \textit{diversity}, atau sejarah konvergensi sebelumnya.
+\end{itemize}
+
+\section{Desain Hybrid GA}
+
+\begin{itemize}
+    \item \textbf{Memilih teknik lokal yang sesuai}: Pilihan mitra hybrid harus kompatibel dengan karakteristik masalah (misal, TSP efektif dengan 2-Opt).
+    
+    \item \textbf{Menentukan parameter integrasi}: Harus didefinisikan parameter seperti seberapa sering menjalankan \textit{local search} pada individu, interval pertukaran solusi, atau tingkat pengacakan pada \textit{crossover}/mutasi.
+    
+    \item \textbf{Menentukan kapan hybrid dijalankan}: Apakah di setiap generasi, setelah stagnasi, pada subset elit, dsb.
+    
+    \item \textbf{Menilai trade-off}: Hybrid meningkatkan kualitas solusi dan mengurangi \textit{premature convergence} namun seringkali menambah penggunaan waktu komputasi, \textit{overhead} kompleksitas implementasi, dan \textit{parameter tuning}.
+\end{itemize}
+
+\section{Studi Kasus}
+Pada studi terbaru di bidang kombinasi Genetic Algorithm dan K-Nearest Neighbors, sebuah paper oleh Pandey et al. (2025) menunjukkan bahwa hybrid berbasis genetic algorithm untuk mengoptimalkan \textit{hyperparameter} dan \textit{feature selection} pada model KNN secara signifikan meningkatkan akurasi klasifikasi pada prediksi penyakit jantung. Dengan \textit{tuning} otomatis parameter K dan seleksi fitur berbasis GA, mereka berhasil menaikkan akurasi KNN hingga 95,38\%, lebih unggul dari model KNN tanpa \textit{tuning}. 
+
+Demikian juga, untuk aplikasi hybrid Genetic Algorithm dan Simulated Annealing, Xiang et al. (2023) membuktikan pada problem penjadwalan \textit{multi-objective} serta variant \textit{job shop scheduling} bahwa integrasi GA dengan SA menghasilkan solusi dengan \textit{best-fitness} lebih baik dan waktu konvergensi lebih stabil dibandingkan metode tunggal, serta mampu menghindari jebakan \textit{local optima} lebih efektif. 
+
+Pada domain \textit{parameter estimation} dan \textit{high-dimensional optimization}, Majhi dkk. (2025) menghadirkan GANMA, yaitu hybrid antara GA dan Nelder-Mead. Hasil \textit{benchmarking} dan studi kasus \textit{parameter estimation} menunjukkan hybrid ini menawarkan \textit{robustness} yang tinggi, konvergensi cepat, dan \textit{solution quality} yang melewati single GA maupun Nelder-Mead saja.
+
+\section{Kelebihan dan Kekurangan Hybrid GA}
+
+\begin{itemize}
+    \item \textbf{Kelebihan}:
+    \begin{itemize}
+        \item Meningkatkan eksploitasi sekaligus menjaga eksplorasi sehingga dapat menghindari \textit{premature convergence}.
+        \item Sering kali lebih \textit{robust} terhadap \textit{complex}/\textit{multimodal problems}.
+        \item Mencapai performa lebih tinggi pada banyak \textit{benchmark} dan aplikasi dunia nyata.
+        \item Adaptif, mudah dikustomisasi dan paralelisasi.
+    \end{itemize}
+    
+    \item \textbf{Kekurangan}:
+    \begin{itemize}
+        \item \textit{Parameter tuning} menjadi lebih sulit karena adanya parameter hybrid tambahan.
+        \item Komputasi lebih intensif, \textit{overhead} waktu, dan biaya pengembangan lebih besar.
+        \item Desain dan pengujian arsitektur hybrid memerlukan pengetahuan mendalam tentang karakteristik dan interaksi antar algoritma \textit{partner}.
+        \item Rentan terhadap ``\textit{over-hybridization}'' yang dapat menambah kompleksitas tapi tidak selalu meningkatkan performa.
+    \end{itemize}
+\end{itemize}

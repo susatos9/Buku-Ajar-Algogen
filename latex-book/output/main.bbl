@@ -1,10 +1,5 @@
 \begin{thebibliography}{10}
 
-\bibitem{deb2001multi}
-Kalyanmoy Deb.
-\newblock {\em Multi-objective optimization using evolutionary algorithms}.
-\newblock John Wiley \& Sons, Chichester, UK, 2001.
-
 \bibitem{deb2002fast}
 Kalyanmoy Deb, Amrit Pratap, Sameer Agarwal, and TAMT Meyarivan.
 \newblock A fast and elitist multiobjective genetic algorithm: Nsga-ii.
@@ -16,16 +11,17 @@ Agoston~E Eiben and James~E Smith.
 \newblock {\em Introduction to evolutionary computing}.
 \newblock Springer, 2nd edition, 2015.
 
-\bibitem{gen2007genetic}
-Mitsuo Gen and Runwei Cheng.
-\newblock {\em Genetic algorithms and engineering optimization}.
-\newblock Wiley-Interscience, 2007.
-
 \bibitem{goldberg1989genetic}
 David~E Goldberg.
 \newblock {\em Genetic algorithms in search, optimization, and machine
   learning}.
 \newblock Addison-Wesley, Reading, MA, 1989.
+
+\bibitem{gu2022}
+H.~Gu, H.~C. Lam, and Y.~Zinder.
+\newblock A hybrid genetic algorithm for scheduling jobs sharing multiple
+  resources under uncertainty.
+\newblock {\em EURO Journal on Computational Optimization}, 10:100050, 2022.
 
 \bibitem{haupt2004practical}
 Randy~L Haupt and Sue~Ellen Haupt.
@@ -37,26 +33,7 @@ John~H Holland.
 \newblock {\em Adaptation in natural and artificial systems}.
 \newblock University of Michigan Press, Ann Arbor, MI, 1975.
 
-\bibitem{horn1994niched}
-Jeffrey Horn, Nicholas Nafpliotis, and David~E Goldberg.
-\newblock A niched pareto genetic algorithm for multiobjective optimization.
-\newblock {\em Proceedings of the first IEEE conference on evolutionary
-  computation}, pages 82--87, 1994.
-
-\bibitem{koza1992genetic}
-John~R Koza.
-\newblock {\em Genetic programming: on the programming of computers by means of
-  natural selection}.
-\newblock MIT Press, Cambridge, MA, 1992.
-
-\bibitem{larranaga1999genetic}
-Pedro Larra{\~n}aga, Cindy~MH Kuijpers, Roberto~H Murga, I{\~n}aki Inza, and
-  Sejla Dizdarevic.
-\newblock Genetic algorithms for the travelling salesman problem: a review of
-  representations and operators.
-\newblock {\em Artificial intelligence review}, 13(2):129--170, 1999.
-
-\bibitem{majhi2025novel}
+\bibitem{majhi2025}
 N.~Majhi and R.~Mishra.
 \newblock A novel hybrid genetic algorithm and nelder-mead approach and it's
   application for parameter estimation.
@@ -67,32 +44,15 @@ Melanie Mitchell.
 \newblock {\em An introduction to genetic algorithms}.
 \newblock MIT Press, Cambridge, MA, 1996.
 
-\bibitem{montana1989training}
-David~J Montana and Lawrence Davis.
-\newblock Training feedforward neural networks using genetic algorithms.
-\newblock {\em Proceedings of the Eleventh international joint conference on
-  Artificial intelligence}, 1:762--767, 1989.
-
-\bibitem{murad2025hybrid}
-S.~H. Murad, N.~B. Tayfor, N.~H. Mahmood, and L.~Arman.
-\newblock Hybrid genetic algorithms-driven optimization of machine learning
-  models for heart disease prediction.
-\newblock {\em MethodsX}, 15:103510, 2025.
-
-\bibitem{shams2025resolving}
+\bibitem{shams2025}
 E.~Shams.
 \newblock Resolving the exploration-exploitation dilemma in evolutionary
   algorithms: A novel human-centered framework.
-\newblock {\em arXiv preprint}, 2025.
+\newblock {\em arXiv (Cornell University)}, 2025.
 
 \bibitem{sivanandam2008introduction}
 S.~N. Sivanandam and S.~N. Deepa.
 \newblock {\em Introduction to genetic algorithms}.
 \newblock Springer, 2008.
-
-\bibitem{srinivas1994genetic}
-Mandavilli Srinivas and Lalit~M Patnaik.
-\newblock Genetic algorithms: a survey.
-\newblock {\em Computer}, 27(6):17--26, 1994.
 
 \end{thebibliography}

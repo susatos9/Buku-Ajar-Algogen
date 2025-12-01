@@ -1,109 +1,73 @@
 \babel@toc {indonesian}{}\relax 
-\contentsline {chapter}{\numberline {1}Pengantar}{1}{chapter.1}%
-\contentsline {section}{\numberline {1.1}Bacaan Lebih Lanjut}{4}{section.1.1}%
-\contentsline {chapter}{\numberline {2}Apa itu Algoritma Genetika?}{5}{chapter.2}%
-\contentsline {section}{\numberline {2.1}Inspirasi Biologis}{5}{section.2.1}%
-\contentsline {section}{\numberline {2.2}Terminologi Dasar}{5}{section.2.2}%
-\contentsline {subsection}{\numberline {2.2.1}Istilah Algoritma Genetika}{5}{subsection.2.2.1}%
-\contentsline {section}{\numberline {2.3}Struktur Dasar Algoritma Genetika}{6}{section.2.3}%
-\contentsline {section}{\numberline {2.4}Keunggulan Algoritma Genetika}{9}{section.2.4}%
-\contentsline {section}{\numberline {2.5}Kerugian Algoritma Genetika}{9}{section.2.5}%
-\contentsline {section}{\numberline {2.6}Kapan Menggunakan Algoritma Genetika}{10}{section.2.6}%
-\contentsline {chapter}{\numberline {3}Teori Skema Holland}{13}{chapter.3}%
-\contentsline {section}{\numberline {3.1}Apa itu Skema?}{13}{section.3.1}%
-\contentsline {subsection}{\numberline {3.1.1}Properti Skema}{13}{subsection.3.1.1}%
-\contentsline {subsubsection}{Orde Skema}{13}{subsection.3.1.1}%
-\contentsline {subsubsection}{Panjang Pendefinisian}{14}{equation.3.1.4}%
-\contentsline {subsection}{\numberline {3.1.2}Teorema Skema (Teorema Fundamental)}{14}{subsection.3.1.2}%
-\contentsline {subsubsection}{Teorema Skema Gabungan}{14}{subsection.3.1.2}%
-\contentsline {subsection}{\numberline {3.1.3}Hipotesis Blok-Bangunan}{14}{subsection.3.1.3}%
-\contentsline {section}{\numberline {3.2}Paralelisme Implisit}{15}{section.3.2}%
-\contentsline {section}{\numberline {3.3}Implikasi Praktis}{15}{section.3.3}%
-\contentsline {subsection}{\numberline {3.3.1}Pemilihan Operator dan Parameter}{15}{subsection.3.3.1}%
-\contentsline {subsection}{\numberline {3.3.2}Pemantauan dan Diagnostik Praktis}{15}{subsection.3.3.2}%
-\contentsline {section}{\numberline {3.4}Keterbatasan Teori Skema}{16}{section.3.4}%
-\contentsline {subsection}{\numberline {3.4.1}Ekspektasi vs dinamika populasi terbatas}{16}{subsection.3.4.1}%
-\contentsline {subsection}{\numberline {3.4.2}Penanganan epistasis dan interaksi kompleks terbatas}{16}{subsection.3.4.2}%
-\contentsline {subsection}{\numberline {3.4.3}Pembatasan pada alfabet sederhana dan enkoding panjang tetap}{16}{subsection.3.4.3}%
-\contentsline {subsection}{\numberline {3.4.4}Protokol empiris yang direkomendasikan}{16}{subsection.3.4.4}%
-\contentsline {section}{\numberline {3.5}Teorema No Free Lunch}{16}{section.3.5}%
-\contentsline {chapter}{\numberline {4}Encoding}{17}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Definisi Encoding}{17}{section.4.1}%
-\contentsline {section}{\numberline {4.2}Binary Encoding}{17}{section.4.2}%
-\contentsline {section}{\numberline {4.3}Value Encoding}{18}{section.4.3}%
-\contentsline {section}{\numberline {4.4}Permutation Encoding}{18}{section.4.4}%
-\contentsline {section}{\numberline {4.5}Tree Encoding}{18}{section.4.5}%
-\contentsline {chapter}{\numberline {5}Selection}{19}{chapter.5}%
-\contentsline {section}{\numberline {5.1}Definisi Selection}{19}{section.5.1}%
-\contentsline {section}{\numberline {5.2}Fitness Proportionate Selection (FPS)}{20}{section.5.2}%
-\contentsline {section}{\numberline {5.3}Rank-Based Selection}{22}{section.5.3}%
-\contentsline {section}{\numberline {5.4}Tournament Selection}{23}{section.5.4}%
-\contentsline {chapter}{\numberline {6}Crossover untuk Binary Chromosome}{25}{chapter.6}%
-\contentsline {section}{\numberline {6.1}Single-point Crossover}{25}{section.6.1}%
-\contentsline {section}{\numberline {6.2}Multi-point Crossover}{25}{section.6.2}%
-\contentsline {section}{\numberline {6.3}Uniform Crossover}{26}{section.6.3}%
-\contentsline {chapter}{\numberline {7}Crossover untuk Integer Chromosome}{27}{chapter.7}%
-\contentsline {section}{\numberline {7.1}Single-Point Crossover}{27}{section.7.1}%
-\contentsline {section}{\numberline {7.2}Multi-point Crossover}{27}{section.7.2}%
-\contentsline {section}{\numberline {7.3}Uniform Crossover}{28}{section.7.3}%
-\contentsline {chapter}{\numberline {8}Crossover untuk Real Chromosome}{29}{chapter.8}%
-\contentsline {section}{\numberline {8.1}Single Arithmetic Crossover}{29}{section.8.1}%
-\contentsline {section}{\numberline {8.2}Simple Arithmetic Crossover}{29}{section.8.2}%
-\contentsline {section}{\numberline {8.3}Whole Arithmetic Crossover}{30}{section.8.3}%
-\contentsline {chapter}{\numberline {9}Crossover untuk Permutation Crossover}{31}{chapter.9}%
-\contentsline {section}{\numberline {9.1}Order Crossover}{31}{section.9.1}%
-\contentsline {section}{\numberline {9.2}Partially Mapped Crossover (PMX)}{32}{section.9.2}%
-\contentsline {section}{\numberline {9.3}Cycle Crossover}{33}{section.9.3}%
-\contentsline {section}{\numberline {9.4}Edge Crossover}{34}{section.9.4}%
-\contentsline {chapter}{\numberline {10}Crossover Path Relinking}{37}{chapter.10}%
-\contentsline {chapter}{\numberline {11}Crossover Multi-parent}{39}{chapter.11}%
-\contentsline {chapter}{\numberline {12}Mutasi}{41}{chapter.12}%
-\contentsline {section}{\numberline {12.1}Mutasi untuk Binary Chromosome}{41}{section.12.1}%
-\contentsline {section}{\numberline {12.2}Mutasi untuk Integer Chromosome}{42}{section.12.2}%
-\contentsline {section}{\numberline {12.3}Mutasi untuk Real Chromosome}{42}{section.12.3}%
-\contentsline {section}{\numberline {12.4}Mutasi untuk Permutation Chromosome}{43}{section.12.4}%
-\contentsline {chapter}{\numberline {13}Perbaikan Generasi pada Algoritma Genetika}{45}{chapter.13}%
-\contentsline {section}{\numberline {13.1}Generational Update}{45}{section.13.1}%
-\contentsline {section}{\numberline {13.2}Steady-State Update}{45}{section.13.2}%
-\contentsline {section}{\numberline {13.3}Age-Based Replacement}{46}{section.13.3}%
-\contentsline {section}{\numberline {13.4}Fitness-Based Replacement}{46}{section.13.4}%
-\contentsline {chapter}{\numberline {14}Parameter-Parameter Algoritma Genetika}{49}{chapter.14}%
-\contentsline {chapter}{\numberline {15}Hybrid GA}{51}{chapter.15}%
-\contentsline {chapter}{\numberline {16}Aplikasi Algoritma Genetika}{53}{chapter.16}%
-\contentsline {chapter}{\numberline {A}Implementasi Algoritma}{55}{appendix.A}%
-\contentsline {section}{\numberline {A.1}Implementasi Algoritma Genetika Dasar}{55}{section.A.1}%
-\contentsline {subsection}{\numberline {A.1.1}Implementasi Python}{55}{subsection.A.1.1}%
-\contentsline {section}{\numberline {A.2}Algoritma Genetika Bernilai Riil}{59}{section.A.2}%
-\contentsline {section}{\numberline {A.3}Algoritma Genetika untuk Traveling Salesman Problem}{62}{section.A.3}%
-\contentsline {section}{\numberline {A.4}NSGA-II untuk Optimisasi Multi-Objektif}{67}{section.A.4}%
-\contentsline {chapter}{\numberline {B}Contoh Praktis dan Studi Kasus}{75}{appendix.B}%
-\contentsline {section}{\numberline {B.1}Variasi Algoritma Genetika}{75}{section.B.1}%
-\contentsline {subsection}{\numberline {B.1.1}Algoritma Genetika Hibrid}{75}{subsection.B.1.1}%
-\contentsline {subsection}{\numberline {B.1.2}Algoritma Genetika Adaptif}{75}{subsection.B.1.2}%
-\contentsline {subsection}{\numberline {B.1.3}Algoritma Genetika Paralel}{75}{subsection.B.1.3}%
-\contentsline {section}{\numberline {B.2}Masalah Optimasi Fungsi}{76}{section.B.2}%
-\contentsline {subsection}{\numberline {B.2.1}OneMax}{76}{subsection.B.2.1}%
-\contentsline {subsection}{\numberline {B.2.2}Beberapa Fungsi Benchmark}{76}{subsection.B.2.2}%
-\contentsline {section}{\numberline {B.3}Masalah Optimasi Kombinatorial}{76}{section.B.3}%
-\contentsline {subsection}{\numberline {B.3.1}TSP}{76}{subsection.B.3.1}%
-\contentsline {subsection}{\numberline {B.3.2}Knapsack 0/1}{76}{subsection.B.3.2}%
-\contentsline {section}{\numberline {B.4}Aplikasi Dunia Nyata}{76}{section.B.4}%
-\contentsline {subsection}{\numberline {B.4.1}Pelatihan Jaringan Syaraf}{76}{subsection.B.4.1}%
-\contentsline {subsection}{\numberline {B.4.2}Seleksi Fitur}{76}{subsection.B.4.2}%
-\contentsline {subsection}{\numberline {B.4.3}Penjadwalan}{77}{subsection.B.4.3}%
-\contentsline {section}{\numberline {B.5}Panduan Penyetelan Singkat}{77}{section.B.5}%
-\contentsline {section}{\numberline {B.6}Analisis Performa}{77}{section.B.6}%
-\contentsline {section}{\numberline {B.7}Kendala Umum dan Solusi}{77}{section.B.7}%
-\contentsline {section}{\numberline {B.8}Teknik Lanjutan}{77}{section.B.8}%
-\contentsline {section}{\numberline {B.9}Ringkasan}{77}{section.B.9}%
-\contentsline {subsection}{\numberline {B.9.1}Masalah Penanganan Kendala}{78}{subsection.B.9.1}%
-\contentsline {section}{\numberline {B.10}Teknik Lanjutan}{78}{section.B.10}%
-\contentsline {subsection}{\numberline {B.10.1}Genetic Algorithms Hibrida}{78}{subsection.B.10.1}%
-\contentsline {subsection}{\numberline {B.10.2}Kontrol Parameter Adaptif}{78}{subsection.B.10.2}%
-\contentsline {subsection}{\numberline {B.10.3}Parallel Genetic Algorithms}{79}{subsection.B.10.3}%
-\contentsline {section}{\numberline {B.11}Praktik Terbaik Implementasi}{79}{section.B.11}%
-\contentsline {subsection}{\numberline {B.11.1}Organisasi Kode}{79}{subsection.B.11.1}%
-\contentsline {subsection}{\numberline {B.11.2}Pengujian dan Validasi}{79}{subsection.B.11.2}%
-\contentsline {subsection}{\numberline {B.11.3}Dokumentasi}{79}{subsection.B.11.3}%
-\contentsline {section}{\numberline {B.12}Ringkasan Bab}{79}{section.B.12}%
-\contentsline {section}{\numberline {B.13}Poin Penting}{80}{section.B.13}%
+\contentsline {chapter}{Kata Pengantar}{1}{chapter*.1}%
+\contentsline {chapter}{\numberline {1}Apa itu Algoritma Genetika?}{5}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Inspirasi Biologis}{5}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Terminologi Dasar}{5}{section.1.2}%
+\contentsline {subsection}{\numberline {1.2.1}Istilah Algoritma Genetika}{5}{subsection.1.2.1}%
+\contentsline {section}{\numberline {1.3}Struktur Dasar Algoritma Genetika}{6}{section.1.3}%
+\contentsline {section}{\numberline {1.4}Keunggulan Algoritma Genetika}{9}{section.1.4}%
+\contentsline {section}{\numberline {1.5}Kerugian Algoritma Genetika}{9}{section.1.5}%
+\contentsline {section}{\numberline {1.6}Kapan Menggunakan Algoritma Genetika}{10}{section.1.6}%
+\contentsline {chapter}{\numberline {2}Teori Skema Holland}{13}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Apa itu Skema?}{13}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Paralelisme Implisit}{15}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Implikasi Praktis}{15}{section.2.3}%
+\contentsline {section}{\numberline {2.4}Keterbatasan Teori Skema}{15}{section.2.4}%
+\contentsline {chapter}{\numberline {3}Encoding}{17}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Definisi Encoding}{17}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Binary Encoding}{17}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Value Encoding}{18}{section.3.3}%
+\contentsline {section}{\numberline {3.4}Permutation Encoding}{18}{section.3.4}%
+\contentsline {section}{\numberline {3.5}Tree Encoding}{18}{section.3.5}%
+\contentsline {chapter}{\numberline {4}Selection}{19}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Definisi Selection}{19}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Fitness Proportionate Selection (FPS)}{20}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Rank-Based Selection}{22}{section.4.3}%
+\contentsline {section}{\numberline {4.4}Tournament Selection}{23}{section.4.4}%
+\contentsline {chapter}{\numberline {5}Crossover untuk Binary Chromosome}{25}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Single-point Crossover}{25}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Multi-point Crossover}{25}{section.5.2}%
+\contentsline {section}{\numberline {5.3}Uniform Crossover}{26}{section.5.3}%
+\contentsline {chapter}{\numberline {6}Crossover untuk Integer Chromosome}{27}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Single-Point Crossover}{27}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Multi-point Crossover}{27}{section.6.2}%
+\contentsline {section}{\numberline {6.3}Uniform Crossover}{28}{section.6.3}%
+\contentsline {chapter}{\numberline {7}Crossover untuk Real Chromosome}{29}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Single Arithmetic Crossover}{29}{section.7.1}%
+\contentsline {section}{\numberline {7.2}Simple Arithmetic Crossover}{29}{section.7.2}%
+\contentsline {section}{\numberline {7.3}Whole Arithmetic Crossover}{30}{section.7.3}%
+\contentsline {chapter}{\numberline {8}Crossover untuk Permutation Crossover}{31}{chapter.8}%
+\contentsline {section}{\numberline {8.1}Order Crossover}{31}{section.8.1}%
+\contentsline {section}{\numberline {8.2}Partially Mapped Crossover (PMX)}{32}{section.8.2}%
+\contentsline {section}{\numberline {8.3}Cycle Crossover}{33}{section.8.3}%
+\contentsline {section}{\numberline {8.4}Edge Crossover}{34}{section.8.4}%
+\contentsline {chapter}{\numberline {9}Crossover Path Relinking}{37}{chapter.9}%
+\contentsline {chapter}{\numberline {10}Crossover Multi-Parent}{39}{chapter.10}%
+\contentsline {section}{\numberline {10.1}Scanning-based Crossover}{39}{section.10.1}%
+\contentsline {section}{\numberline {10.2}Adjacency-based Crossover}{39}{section.10.2}%
+\contentsline {section}{\numberline {10.3}Diagonal-based Crossover}{40}{section.10.3}%
+\contentsline {chapter}{\numberline {11}Mutasi}{41}{chapter.11}%
+\contentsline {section}{\numberline {11.1}Mutasi untuk Binary Chromosome}{41}{section.11.1}%
+\contentsline {section}{\numberline {11.2}Mutasi untuk Integer Chromosome}{42}{section.11.2}%
+\contentsline {section}{\numberline {11.3}Mutasi untuk Real Chromosome}{42}{section.11.3}%
+\contentsline {section}{\numberline {11.4}Mutasi untuk Permutation Chromosome}{43}{section.11.4}%
+\contentsline {chapter}{\numberline {12}Perbaikan Generasi pada Algoritma Genetika}{45}{chapter.12}%
+\contentsline {section}{\numberline {12.1}Generational Update}{45}{section.12.1}%
+\contentsline {section}{\numberline {12.2}Steady-State Update}{45}{section.12.2}%
+\contentsline {section}{\numberline {12.3}Age-Based Replacement}{46}{section.12.3}%
+\contentsline {section}{\numberline {12.4}Fitness-Based Replacement}{46}{section.12.4}%
+\contentsline {chapter}{\numberline {13}Parameter Genetic Algorithm}{49}{chapter.13}%
+\contentsline {section}{\numberline {13.1}Pendahuluan}{49}{section.13.1}%
+\contentsline {section}{\numberline {13.2}Ukuran Populasi (Population Size)}{49}{section.13.2}%
+\contentsline {section}{\numberline {13.3}Fungsi Fitness}{50}{section.13.3}%
+\contentsline {section}{\numberline {13.4}Stopping Criteria}{50}{section.13.4}%
+\contentsline {section}{\numberline {13.5}Tuning Parameter}{51}{section.13.5}%
+\contentsline {chapter}{\numberline {14}Hybridization pada Genetic Algorithm}{53}{chapter.14}%
+\contentsline {section}{\numberline {14.1}Pendahuluan}{53}{section.14.1}%
+\contentsline {section}{\numberline {14.2}Konsep Dasar Hybridization dalam GA}{53}{section.14.2}%
+\contentsline {section}{\numberline {14.3}Klasifikasi Hybrid Genetic Algorithm}{53}{section.14.3}%
+\contentsline {section}{\numberline {14.4}Common Hybridization Partners}{53}{section.14.4}%
+\contentsline {section}{\numberline {14.5}Arsitektur Hybrid Genetic Algorithm}{54}{section.14.5}%
+\contentsline {section}{\numberline {14.6}Desain Hybrid GA}{54}{section.14.6}%
+\contentsline {section}{\numberline {14.7}Studi Kasus}{55}{section.14.7}%
+\contentsline {section}{\numberline {14.8}Kelebihan dan Kekurangan Hybrid GA}{55}{section.14.8}%

@@ -1,1 +1,66 @@
-\chapter{Parameter-Parameter Algoritma Genetika}
+\chapter{Parameter Genetic Algorithm}
+
+\section{Pendahuluan}
+Pemilihan parameter merupakan aspek krusial dalam desain dan implementasi GA yang efektif. Parameter yang dipilih dengan baik dapat membedakan antara algoritma yang konvergen cepat dengan solusi optimal dengan algoritma yang terjebak dalam \textit{local optima} atau gagal konvergen sama sekali.
+
+Konvergensi mengacu pada kemampuan algoritma untuk memusatkan pencarian pada solusi berkualitas tinggi. Parameter seperti tekanan seleksi (\textit{selection pressure}) memainkan peran dominan dalam mengendalikan kecepatan konvergensi. Tekanan seleksi yang terlalu tinggi bisa menyebabkan konvergensi prematur, sedangkan tekanan terlalu rendah membuat algoritma sulit konvergen dan cenderung berputar tanpa arah \cite{shams2025}.
+
+Selain konvergen, eksplorasi dan eksploitasi menjadi penting dalam proses GA. Eksplorasi merujuk pada kemampuan algoritma untuk menjelajahi ruang pencarian dan menemukan region baru yang menjanjikan. Eksploitasi merujuk pada kemampuan untuk memanfaatkan informasi dari solusi yang sudah ditemukan untuk memperbaikinya lebih lanjut.
+
+\section{Ukuran Populasi (Population Size)}
+Ukuran populasi (biasanya dilambangkan $N$ atau $P_{size}$) adalah jumlah individu (solusi kandidat) yang dipertahankan dalam setiap generasi GA. Pilihan ukuran populasi memiliki dampak yang sangat krusial terhadap performa GA karena berkaitan erat dengan aspek keberagaman genetik (\textit{diversity}), kapasitas eksplorasi dan eksploitasi algoritma, serta besaran komputasi yang harus dikeluarkan \cite{shams2025}.
+
+Jika ukuran populasi terlalu kecil, kelebihannya terletak pada kecepatan konvergensi dan efisiensi waktu komputasi per generasi. Ukuran ini cocok untuk masalah sederhana, namun populasinya berisiko tinggi mengalami \textit{premature convergence} yang berarti mudah terjebak pada solusi lokal yang bukan solusi optimal, selain itu juga \textit{diversity} menjadi rendah sehingga struktur genetik penting bisa hilang dari populasi. 
+
+Untuk populasi sedang, terdapat keseimbangan yang baik antara kecepatan konvergensi dan eksplorasi, juga \textit{diversity} yang cukup untuk mayoritas aplikasi. Namun pada masalah yang sangat kompleks, \textit{premature convergence} masih mungkin terjadi. 
+
+Sementara itu untuk populasi besar memiliki kelebihan berupa \textit{diversity} yang sangat tinggi, eksplorasi ruang solusi yang menyeluruh, dan kemampuan robust terhadap jebakan \textit{local optima}. Namun, besarnya populasi membuat proses komputasi berjalan lebih lambat dan lebih mahal secara sumber daya, bahkan kadang menjadi \textit{overkill} untuk masalah sederhana.
+
+\section{Fungsi Fitness}
+Pada algoritma evolusioner, fungsi \textit{fitness} berperan sebagai \textit{core} yang menentukan seberapa baik setiap individu memenuhi tujuan optimasi. Prinsip perancangan fungsi \textit{fitness} yang baik meliputi beberapa kriteria utama. Pertama, fungsi tersebut harus \textit{meaningful} atau benar-benar mencerminkan kualitas solusi yang dihasilkan. Kedua, skala nilai \textit{fitness} harus \textit{reasonable}, yaitu terdistribusi dalam rentang yang logis agar bisa digunakan untuk seleksi. Ketiga, evaluasi \textit{fitness} sebaiknya tidak terlalu mahal secara komputasi karena akan dimanfaatkan ribuan kali dalam satu siklus evolusi. Keempat, sangat dianjurkan agar fungsi \textit{fitness} bersifat \textit{smooth}, yaitu peningkatan kualitas solusi harus sejalan dengan peningkatan nilai \textit{fitness}.
+
+\begin{itemize}
+    \item \textbf{Linear Scaling}
+    \begin{equation}
+    f'(x) = a \cdot f(x) + b
+    \end{equation}
+    
+    Di mana $a$ dan $b$ dipilih sehingga:
+    \begin{itemize}
+        \item Mean scaled fitness = mean raw fitness
+        \item Max scaled fitness = $C \times$ mean
+    \end{itemize}
+    
+    \item \textbf{Sigma Scaling}
+    \begin{equation}
+    f'(x) = f(x) - (\bar{f} - c \cdot \sigma_f)
+    \end{equation}
+    
+    Di mana:
+    \begin{itemize}
+        \item $\bar{f}$ = mean fitness populasi
+        \item $\sigma_f$ = standard deviation fitness
+        \item $c$ = konstanta
+    \end{itemize}
+    
+    \item \textbf{Rank-Based Scaling}
+    \begin{equation}
+    f'(i) = 2 - s + \frac{2(s-1)(i-1)}{N-1}
+    \end{equation}
+    
+    Di mana:
+    \begin{itemize}
+        \item $s$ = selection pressure ($1 < s \leq 2$)
+        \item $i$ = rank ($1$ = worst, $N$ = best)
+    \end{itemize}
+\end{itemize}
+
+\section{Stopping Criteria}
+\textit{Termination criteria} atau kriteria penghentian menentukan kapan GA harus berhenti beroperasi. Tanpa kriteria yang tepat, risikonya adalah algoritma berhenti terlalu dini sebelum mencapai solusi optimal atau berjalan terlalu lama sehingga pemborosan sumber daya.
+
+Beberapa tipe utama \textit{termination criteria} antara lain jumlah generasi maksimum, \textit{threshold fitness}, stagnasi (tidak ada perbaikan dalam $N$ generasi berturut-turut), tingkat konvergensi populasi, total waktu/jumlah evaluasi, serta kombinasi dari beberapa kriteria.
+
+\section{Tuning Parameter}
+\textit{Parameter tuning} pada GA dapat dilakukan menggunakan berbagai pendekatan, mulai dari manual \textit{trial-and-error}, hingga eksperimen terstruktur seperti \textit{grid search}, \textit{random search}, \textit{factorial design}, dan \textit{response surface methodology} (RSM). Proses \textit{meta-optimization} dapat memanfaatkan algoritma GA sendiri atau metaheuristik lain seperti PSO dan \textit{Bayesian optimization} untuk mencari nilai parameter optimal secara otomatis dan adaptif.
+
+Strategi adaptif dan \textit{self-adaptive} pada parameter kontrol (misal \textit{mutation}, \textit{crossover rate}) mengubah parameter secara dinamis mengikuti \textit{feedback} dari performa atau keadaan populasi. Metode \textit{self-adaptive} meng-\textit{encode} parameter dalam gen dan ikut berevolusi bersama solusi.

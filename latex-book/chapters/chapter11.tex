@@ -1,1 +1,42 @@
-\chapter{Crossover Multi-parent}
+\chapter{Crossover Multi-Parent}
+
+Operator crossover adalah inti dari algoritma genetika, yang digunakan untuk mengkombinasikan dua solusi dan melakukan pertukaran informasi antara mereka. Karena itu, input dari operator crossover adalah dua solusi, dan outputnya adalah dua offspring. Meskipun crossover dengan dua parent seperti itu telah membuktikan hasil yang sukses, penelitian dan riset pada akhir-akhir ini telah menunjukkan bahwa efisiensi algoritma genetika telah meningkat dengan menggunakan multi-parent crossover alih-alih dua parent.
+
+Banyak percobaan akhir-akhir ini yang mencoba penggunaan multi-parent pada operator kombinasi, tidak hanya dua, untuk menciptakan offspring baru. Ide utama dari penggunaan multi-parent pada proses kombinasi adalah untuk meningkatkan informasi yang ditukar dan lebih mendorong diversifikasi dibanding dua parent. Menggunakan lebih dari dua parent dapat meningkatkan proses intensifikasi dengan memanfaatkan informasi yang sama-sama dimiliki oleh beberapa parent sekaligus.
+
+Adanya parent tambahan di dalam proses crossover akan mengurangi tekanan pada proses selection dan meningkatkan keragaman pada populasi. Semakin tinggi tingkat keragaman dalam suatu populasi, maka kemungkinan terjadinya mating antara gen yang mirip atau berkaitan dekat juga akan semakin mengecil. Karena itulah digunakan mekanisme crossover multi-parent yang terdiri dari tiga atau lebih parent yang dihasilkan dari proses selection sebelumnya.
+
+Ada dua karakteristik utama multi-parent crossover yang berbeda dibanding crossover biasa: \textit{scanning order} dan \textit{competition rule}. \textit{Scanning order} memilih suatu gen dari gen-gen kandidat berdasarkan urutan dari tiap kromosom. \textit{Competition rule} adalah suatu aturan yang bersifat pre-determined, yang mana memungkinkan offspring untuk mewarisi gen dari pilihan parent yang ada. Seperti crossover dua parent pada kebanyakan algoritma genetika, ada sangat banyak operator multi-parent crossover (MPX) yang dapat dipakai. Operator-operator tersebut antara lain, yang akan dibahas disini, adalah \textit{Scanning-based Crossover} (SBC), \textit{Adjacency-based Crossover} (ABC), dan \textit{Diagonal-based Crossover} (DBC).
+
+\section{Scanning-based Crossover}
+
+Jika hubungan antar-gen terisolasi dalam suatu kromosom, kita bisa menyusuri urutan kromosom tersebut dari awal ke akhir, dan mengambil nilai dari tiap parent sebagai kandidat. Kemudian, \textit{competition rule} diterapkan sebagai kriteria seleksi. Proses ini dilanjutkan dengan cara yang sama hingga kita memindai ke posisi terakhir.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/buku_ajar_page_32.png}
+    \caption{Contoh \textit{scanning-based crossover}}
+    \label{fig:scanning_based_crossover}
+\end{figure}
+
+\section{Adjacency-based Crossover}
+
+Jika posisi relatif dari gen-gen pada suatu kromosom atau urutan dari komposisi pada suatu fragmen gen itu penting (misalnya beberapa kromosom mungkin melewati sebagian urutan kota yang sama pada \textit{traveling salesman problem}), ABC akan cocok digunakan pada kasus ini. Kita menginterpretasikan ABC sebagai berikut: pada awalnya, nilai gen pertama pada parent pertama diwariskan, dan kita gunakan nilai gen tersebut untuk memperbarui penanda (\textit{marker}) kita; kemudian kita mencari nilai gen yang bersebelahan dengan nilai gen pada penanda dari seluruh kromosom lain; nilai gen kedua diwariskan berdasarkan \textit{competition}; proses ini dilanjutkan dengan cara yang sama hingga seluruh penempatan selesai.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/buku_ajar_page_33.png}
+    \caption{Contoh \textit{adjacency-based crossover}}
+    \label{fig:adjacency_based_crossover}
+\end{figure}
+
+\section{Diagonal-based Crossover}
+
+Pada sebagian problem (paling sering ditemukan pada problem \textit{sequencing}), ada kemungkinan bahwa banyak blok-blok gen yang tercipta didalam kromosom-kromosom yang ada. Beberapa peneliti berupaya untuk memanfaatkan informasi ini di dalam proses \textit{mating}. DBC adalah suatu teknik yang membagi gen ke dalam blok-blok sebanyak jumlah parent yang ada (misal 3 parent, maka kromosom dibagi menjadi 3 blok) dan kemudian membentuk kromosom yang utuh mengikuti aturan diagonal.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/buku_ajar_page_34.png}
+    \caption{Contoh \textit{diagonal-based  crossover}}
+    \label{fig:diagonal_based_crossover}
+\end{figure}

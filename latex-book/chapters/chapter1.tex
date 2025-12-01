@@ -1,4 +1,4 @@
-\chapter{Pengantar}
+\chapter*{Masalah Optimasi dan Algoritma Genetika}
 
     Algoritma genetika (GA) adalah metode pencarian berbasis populasi yang terinspirasi dari seleksi alam dan genetika. Mereka mempertahankan populasi solusi kandidat yang dikodekan sebagai string, secara iteratif menghasilkan generasi baru dengan memilih individu terbaik, menggabungkan informasi mereka, dan terkadang memperkenalkan variasi acak. Meskipun stokastik dalam operatornya, GA bukan random walk buta: mereka mempertahankan dan mengeksploitasi informasi historis tentang solusi yang baik untuk menghasilkan titik pencarian baru yang menjanjikan dan dengan demikian mendorong eksplorasi dan eksploitasi ruang kompleks yang efisien.
 
@@ -35,42 +35,7 @@
     menjadi nol, menyebabkan algoritma berhenti berkembang. Keterbatasan ini menjadi 
     masalah dalam ruang berdimensi tinggi di mana jumlah optimum lokal dapat tumbuh secara eksponensial.
 
-  \begin{figure}[H]
-    \centering
-    \begin{tikzpicture}
-    \begin{axis}[
-      width=0.9\textwidth,
-      height=5cm,
-      scale only axis,
-      ymin=-4,
-      ymax=4,
-      xlabel={$x$},
-      ylabel={$f(x)$},
-      title={Gradient Descent Terjebak dalam Minimum Lokal},
-      grid=major,
-      legend pos=north west,
-    ]
-    % Fungsi multi-modal
-    \addplot[blue, thick, domain=-5:5, samples=200] {sin(deg(x))*3 + 0.1*x^2 - 2};
-    \addlegendentry{Fungsi Objektif}
-
-    % Titik minimum lokal
-    \addplot[red, mark=*, mark size=3pt] coordinates {(-4.5, -1.8)};
-    \node[red] at (axis cs:-4.5,-0.8) {Minimum Lokal (Terjebak)};
-
-    % Titik minimum global
-    \addplot[green!60!black, mark=*, mark size=3pt] coordinates {(1.5, -3.2)};
-    \node[green!60!black] at (axis cs:1.5,-2.2) {Minimum Global};
-
-    % Jalur gradient descent
-    \addplot[red, thick, ->] coordinates {(-3.5, 0.5) (-4.2, -1.2) (-4.5, -1.8)};
-    \node[red] at (axis cs:-3.5,1.2) {Jalur Gradien};
-    \end{axis}
-    \end{tikzpicture}
-    \caption{Metode berbasis gradien tradisional mengikuti gradien lokal dan menjadi terjebak dalam optimum lokal, tidak mampu melarikan diri untuk menemukan optimum global.}
-  \end{figure}
-
-  Masalah kedua dengan metode berbasis gradien adalah bahwa mereka memerlukan fungsi objektif yang dapat didiferensiasikan. Ini menjadi keterbatasan signifikan ketika menangani masalah dunia nyata yang melibatkan diskontinuitas, sudut tajam, atau lompatan diskrit.
+    Masalah kedua dengan metode berbasis gradien adalah bahwa mereka memerlukan fungsi objektif yang dapat didiferensiasikan. Ini menjadi keterbatasan signifikan ketika menangani masalah dunia nyata yang melibatkan diskontinuitas, sudut tajam, atau lompatan diskrit.
 
   \begin{figure}[H]
   \centering
@@ -176,12 +141,3 @@
   \end{tikzpicture}
   \caption{Perbandingan komprehensif menunjukkan bagaimana GA mengatasi keterbatasan fundamental metode optimasi tradisional.}
   \end{figure}
-
-
-
-  \section{Bacaan Lebih Lanjut}
-  \begin{itemize}
-      \item Deb, K. (2001). Multi-objective optimization using evolutionary algorithms.
-      \item Eiben, A. E., \& Smith, J. E. (2015). Introduction to evolutionary computing.
-      \item Goldberg, D. E. (1989). Genetic algorithms in search, optimization, and machine learning.
-  \end{itemize}
